@@ -1,24 +1,61 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Slot, useRouter, useSegments } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
+import SplashScreen from "../src/components/SplashScreen";
+import { AuthProvider, useAuth } from "../src/context/AuthContext";
+import { ThemeProvider, useTheme } from "../src/context/ThemeContext";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+function InitialLayout() {
+  const { isSignedIn, isLoading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
+  const { theme } = useTheme(); // Use theme hook
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+  const [isSplashVisible, setIsSplashVisible] = useState(true);
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    // Artificial delay to show splash screen (e.g. 2 seconds)
+    const timer = setTimeout(() => {
+      setIsSplashVisible(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading || isSplashVisible) return;
+
+    const inAuthGroup = segments[0] === "(public)";
+
+    if (isSignedIn && inAuthGroup) {
+      router.replace("/(app)");
+    } else if (!isSignedIn && !inAuthGroup) {
+      router.replace("/(public)/login");
+    }
+  }, [isSignedIn, segments, isLoading, isSplashVisible, router]);
+
+  // Check if we are about to redirect to avoid flashing the protected screen
+  const inAuthGroup = segments[0] === "(public)";
+  const shouldRedirect = !isSignedIn && !inAuthGroup;
+
+  if (isLoading || isSplashVisible || shouldRedirect) {
+    return <SplashScreen />;
+  }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
+    <>
       <StatusBar style="auto" />
+      <Slot />
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <InitialLayout />
+      </AuthProvider>
     </ThemeProvider>
   );
 }
