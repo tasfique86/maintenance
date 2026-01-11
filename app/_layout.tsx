@@ -28,7 +28,7 @@ function InitialLayout() {
     const inAuthGroup = segments[0] === "(public)";
 
     if (isSignedIn && inAuthGroup) {
-      router.replace("/(app)");
+      router.replace("/(tabs)");
     } else if (!isSignedIn && !inAuthGroup) {
       router.replace("/(public)/login");
     }

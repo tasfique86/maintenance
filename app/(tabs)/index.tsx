@@ -13,6 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import ThemeToggle from "../../src/components/ThemeToggle";
 import NotificationCard from "../../src/components/dashboard/NotificationCard";
 import OverviewCard from "../../src/components/dashboard/OverviewCard";
+import OverviewCard2 from "../../src/components/dashboard/OverviewCard2";
 import { FONT_SIZES, SPACING } from "../../src/constants/theme";
 import { useTheme } from "../../src/context/ThemeContext";
 
@@ -79,7 +80,19 @@ export default function Dashboard() {
           <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
             Project Overview
           </Text>
-          <View style={styles.statsContainer}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.statsScrollContent}
+            style={styles.statsContainer}
+          >
+            <OverviewCard2
+              label="In Progress"
+              value={34}
+              percentage={70}
+              color="#FFA726" // Orange for In Progress
+              icon="hourglass"
+            />
             <OverviewCard
               label="Pending"
               count={70}
@@ -92,7 +105,7 @@ export default function Dashboard() {
               color="#4CAF50" // Green for Done
               icon="checkmark-circle"
             />
-          </View>
+          </ScrollView>
 
           {/* Notifications */}
           <View style={styles.sectionHeader}>
@@ -167,9 +180,12 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.m,
   },
   statsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
     marginBottom: SPACING.xl,
+    paddingVertical: SPACING.s,
+    paddingLeft: SPACING.xs,
+  },
+  statsScrollContent: {
+    paddingRight: SPACING.m,
   },
   sectionHeader: {
     flexDirection: "row",

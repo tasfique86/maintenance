@@ -28,7 +28,20 @@ export default function OverviewCard({
     <View
       style={[
         styles.container,
-        { backgroundColor: theme.colors.cardBackground },
+        {
+          backgroundColor:
+            theme.mode === "dark" ? "#121212" : theme.colors.cardBackground,
+          shadowColor: color,
+          shadowOffset: {
+            width: 0,
+            height: 0,
+          },
+          shadowOpacity: 0.6,
+          shadowRadius: 12,
+          elevation: 5,
+          borderColor: color,
+          borderWidth: 1,
+        },
       ]}
     >
       <View style={styles.header}>
@@ -73,7 +86,8 @@ const styles = StyleSheet.create({
   container: {
     padding: SPACING.m,
     borderRadius: 16,
-    width: "48%", // Approx half width with some gap
+    width: 200, // Fixed width for horizontal scrolling
+    marginRight: SPACING.m, // Add spacing between cards
     // Shadow for iOS
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
