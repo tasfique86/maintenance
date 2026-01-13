@@ -60,8 +60,10 @@ export const lightTheme = {
     accent: PALETTE.industrialOrange,
     industrialBackground: PALETTE.white, // In light mode, industrial feel is cleaner
     cardBackground: "#FFFFFF",
+    tabBackground: "#FFFFFF",
     inputBackground: "#F2F2F7",
     inputBorder: "#E5E5EA",
+    industrialBlue: PALETTE.industrialBlue,
   },
 };
 
@@ -83,8 +85,10 @@ export const darkTheme = {
     accent: PALETTE.industrialOrange,
     industrialBackground: PALETTE.industrialSlate,
     cardBackground: "rgba(255, 255, 255, 0.05)",
-    inputBackground: "rgba(0, 0, 0, 0.3)",
+    tabBackground: "rgba(20, 20, 20, 0.92)",
+    inputBackground: "#2b2b2bff",
     inputBorder: "rgba(255, 255, 255, 0.1)",
+    industrialBlue: PALETTE.industrialBlue,
   },
 };
 

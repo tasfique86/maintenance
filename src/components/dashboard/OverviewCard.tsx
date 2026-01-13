@@ -95,6 +95,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     // Elevation for Android
     elevation: 2,
+    justifyContent: "space-between",
   },
   header: {
     flexDirection: "row",

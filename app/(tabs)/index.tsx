@@ -1,8 +1,10 @@
 import { useAuth } from "@/src/context/AuthContext";
+import api from "@/src/services/api";
 import { Ionicons } from "@expo/vector-icons";
-import { Stack } from "expo-router";
-import React from "react";
+import { Stack, Tabs } from "expo-router";
+import React, { useEffect, useState } from "react";
 import {
+  FlatList,
   ScrollView,
   StyleSheet,
   Text,
@@ -10,16 +12,51 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ThemeToggle from "../../src/components/ThemeToggle";
 import NotificationCard from "../../src/components/dashboard/NotificationCard";
-import OverviewCard from "../../src/components/dashboard/OverviewCard";
 import OverviewCard2 from "../../src/components/dashboard/OverviewCard2";
+import SkeletonDashboard from "../../src/components/dashboard/SkeletonDashboard";
+import TabBarIcon from "../../src/components/TabBarIcon";
+import ThemeToggle from "../../src/components/ThemeToggle";
 import { FONT_SIZES, SPACING } from "../../src/constants/theme";
 import { useTheme } from "../../src/context/ThemeContext";
+
+type NotificationType = "success" | "info" | "warning";
+
+interface NotificationItem {
+  id: string;
+  type: NotificationType;
+  title: string;
+  time: string;
+  message: string;
+}
 
 export default function Dashboard() {
   const { theme } = useTheme();
   const { signOut } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<{
+    stats: { done: number; inProgress: number; pending: number };
+    notifications: NotificationItem[];
+  } | null>(null);
+
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
+  const fetchDashboardData = async () => {
+    try {
+      const response = await api.get("/dashboard");
+      setData(response.data);
+    } catch (error) {
+      console.error("Failed to fetch dashboard data:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return <SkeletonDashboard />;
+  }
 
   return (
     <View
@@ -27,12 +64,26 @@ export default function Dashboard() {
     >
       {/* Hide Default Header */}
       <Stack.Screen options={{ headerShown: false }} />
+      <Tabs.Screen
+        options={{
+          title: "Dashboard",
+          headerShown: false, // Ensure header is hidden as per original layout
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon iconName="home" focused={focused} />
+          ),
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={signOut}
+              style={{ marginRight: SPACING.s }}
+            >
+              <Text style={{ color: theme.colors.primary }}>Logout</Text>
+            </TouchableOpacity>
+          ),
+        }}
+      />
 
       <SafeAreaView style={{ flex: 1 }}>
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-        >
+        <View style={styles.scrollContent}>
           {/* Custom Header */}
           <View style={styles.header}>
             <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
@@ -87,29 +138,36 @@ export default function Dashboard() {
             style={styles.statsContainer}
           >
             <OverviewCard2
+              label="Done"
+              value={data?.stats.done || 0}
+              percentage={data?.stats.done || 0}
+              color="#4CAF50" // Green for Done
+              icon="checkmark-circle"
+            />
+            <OverviewCard2
               label="In Progress"
-              value={34}
+              value={data?.stats.inProgress || 0}
               percentage={70}
               color="#FFA726" // Orange for In Progress
               icon="hourglass"
             />
-            <OverviewCard
+            <OverviewCard2
               label="Pending"
-              count={70}
+              value={data?.stats.pending || 0}
+              percentage={70}
               color="#FF5252" // Red for Pending
               icon="time"
-            />
-            <OverviewCard
-              label="Done"
-              count={86}
-              color="#4CAF50" // Green for Done
-              icon="checkmark-circle"
             />
           </ScrollView>
 
           {/* Notifications */}
           <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+            <Text
+              style={[
+                styles.sectionTitle,
+                { color: theme.colors.text, marginBottom: 0 },
+              ]}
+            >
               Notification
             </Text>
             <TouchableOpacity>
@@ -117,27 +175,23 @@ export default function Dashboard() {
             </TouchableOpacity>
           </View>
 
-          <View style={styles.notificationsList}>
-            <NotificationCard
-              type="success"
-              title="Title"
-              time="10 min"
-              message="New Comment on 'Website Redesign' card: 'Please review the latest changes.'"
-            />
-            <NotificationCard
-              type="info"
-              title="Title"
-              time="10 min"
-              message="New Comment on 'Website Redesign' card: 'Please review the latest changes.'"
-            />
-            <NotificationCard
-              type="warning"
-              title="Title"
-              time="10 min"
-              message="New Comment on 'Website Redesign' card: 'Please review the latest changes.'"
-            />
-          </View>
-        </ScrollView>
+          <FlatList
+            data={data?.notifications || []}
+            keyExtractor={(item) => item.id}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 80 }}
+            renderItem={({ item }) => (
+              <View style={{ marginBottom: SPACING.s }}>
+                <NotificationCard
+                  type={item.type}
+                  title={item.title}
+                  time={item.time}
+                  message={item.message}
+                />
+              </View>
+            )}
+          />
+        </View>
       </SafeAreaView>
     </View>
   );
@@ -148,14 +202,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
+    flex: 1,
     padding: SPACING.m,
+    paddingBottom: 0,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: SPACING.xl,
-    marginTop: SPACING.s,
   },
   headerTitle: {
     fontSize: FONT_SIZES.xxl,
@@ -177,12 +232,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: FONT_SIZES.l,
     fontWeight: "600",
-    marginBottom: SPACING.m,
   },
   statsContainer: {
     marginBottom: SPACING.xl,
     paddingVertical: SPACING.s,
     paddingLeft: SPACING.xs,
+    height: 220,
   },
   statsScrollContent: {
     paddingRight: SPACING.m,

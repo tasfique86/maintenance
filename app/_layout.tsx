@@ -1,4 +1,4 @@
-import { Slot, useRouter, useSegments } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import SplashScreen from "../src/components/SplashScreen";
@@ -44,8 +44,22 @@ function InitialLayout() {
 
   return (
     <>
-      <StatusBar style="auto" />
-      <Slot />
+      <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
+      <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(public)/login" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="todo/[id]"
+          options={{
+            presentation: "modal",
+            animation: "slide_from_bottom",
+            headerShown: false,
+            gestureEnabled: true,
+            gestureDirection: "vertical",
+          }}
+        />
+      </Stack>
     </>
   );
 }

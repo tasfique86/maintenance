@@ -1,4 +1,4 @@
-import { SPACING } from "@/src/constants/theme";
+import { FONT_SIZES, SPACING } from "@/src/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -65,10 +65,20 @@ export default function StatCard({
       </Pressable>
 
       {/* Content */}
-      <View>
-        <Text style={[styles.value, { color: theme.colors.text }]}>
-          {value}
-        </Text>
+      <View style={{ marginTop: SPACING.m }}>
+        <View style={{ flexDirection: "row" }}>
+          <Text style={[styles.value, { color: theme.colors.text }]}>
+            {value}
+          </Text>
+          <Text
+            style={[
+              styles.percentageText,
+              { color: theme.colors.textSecondary },
+            ]}
+          >
+            {percentage}%
+          </Text>
+        </View>
 
         {/* Progress bar */}
         <View style={styles.progressBackground}>
@@ -92,14 +102,14 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
     padding: 20,
     borderRadius: 24,
-    width: 200,
+    width: 180,
     justifyContent: "space-between",
     overflow: "hidden",
-    marginRight: SPACING.m,
+    marginRight: SPACING.s,
 
     // iOS shadow
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 10,
 
@@ -116,7 +126,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
   },
   circlePressed: {
-    transform: [{ scale: 1.4 }],
+    transform: [{ scale: 1.2 }],
   },
   header: {
     flexDirection: "row",
@@ -142,9 +152,16 @@ const styles = StyleSheet.create({
     backgroundColor: "#e2e8f0",
     borderRadius: 999,
     overflow: "hidden",
+    justifyContent: "center",
   },
   progressFill: {
     height: "100%",
     borderRadius: 999,
+  },
+  percentageText: {
+    position: "absolute",
+    right: 0,
+    bottom: 12,
+    fontSize: FONT_SIZES.xs,
   },
 });

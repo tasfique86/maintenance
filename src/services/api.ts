@@ -2,7 +2,6 @@ import axios from "axios";
 import {
   clearTokens,
   getRefreshToken,
-  getToken,
   setRefreshToken,
   setToken,
 } from "../utils/storage";
@@ -63,6 +62,197 @@ const mockAdapter = async (config: any) => {
     }
   }
 
+  // DASHBOARD
+  if (url.includes("/dashboard") && method === "get") {
+    const stats = {
+      done: 86,
+      inProgress: 34,
+      pending: 70,
+    };
+    const notifications = [
+      {
+        id: "1",
+        type: "success",
+        title: "System Update",
+        time: "10 min",
+        message:
+          "New Comment on 'Website Redesign' card: 'Please review the latest changes.'",
+      },
+      {
+        id: "2",
+        type: "info",
+        title: "New Task",
+        time: "25 min",
+        message: "You have been assigned a new task: 'Database Optimization'",
+      },
+      {
+        id: "3",
+        type: "warning",
+        title: "Deadline Approaching",
+        time: "1 hour",
+        message: "Task 'Frontend Refactor' is due in 3 hours",
+      },
+      {
+        id: "4",
+        type: "success",
+        title: "Task Completed",
+        time: "2 hours",
+        message: "Task 'API Integration' marked as done by Sarah",
+      },
+      {
+        id: "5",
+        type: "info",
+        title: "Meeting Reminder",
+        time: "3 hours",
+        message: "Daily standup meeting starts in 15 minutes",
+      },
+      {
+        id: "6",
+        type: "warning",
+        title: "Server Load",
+        time: "4 hours",
+        message: "High CPU usage detected on production server",
+      },
+    ];
+
+    return {
+      data: {
+        stats,
+        notifications,
+      },
+      status: 200,
+      statusText: "OK",
+      headers: {},
+      config,
+    };
+  }
+
+  // TODOS (List)
+  // Ensure we match exactly "/todos" and not "/todos/something"
+  if (url.endsWith("/todos") && method === "get") {
+    const todos = [
+      {
+        id: "1",
+        department: "Maintenance",
+        title: "Check HVAC System",
+        tags: ["Inverter 3", "Inverter 3", "Inverter 3"],
+        date: "Dec 10, 12:50 PM",
+        timeLeft: "1d 1h left",
+        priority: "Normal",
+        status: "To Do",
+      },
+      {
+        id: "2",
+        department: "Electrical",
+        title: "Fix Panel B",
+        tags: ["Inverter 3", "Inverter 3", "Inverter 3", "Inverter 3"],
+        date: "Dec 10, 12:50 PM",
+        timeLeft: "1d 1h left",
+        priority: "High",
+        status: "In Progress",
+      },
+      {
+        id: "3",
+        department: "Plumbing",
+        title: "Pipe Leakage",
+        tags: ["Inverter 3", "Inverter 3", "Inverter 3", "Inverter 3"],
+        date: "Dec 10, 12:50 PM",
+        timeLeft: "1d 1h left",
+        priority: "Normal",
+        status: "Hold On",
+      },
+      {
+        id: "4",
+        department: "IT Support",
+        title: "Update Server",
+        tags: ["Inverter 3", "Inverter 3"],
+        date: "Dec 10, 12:50 PM",
+        timeLeft: "1d 1h left",
+        priority: "Normal",
+        status: "Completed",
+      },
+      {
+        id: "5",
+        department: "Logistics",
+        title: "Inventory Check",
+        tags: ["Inverter 3", "Inverter 3", "Inverter 3", "Inverter 3"],
+        date: "Dec 10, 12:50 PM",
+        timeLeft: "1d 1h left",
+        priority: "Normal",
+        status: "To Do",
+      },
+    ];
+
+    return {
+      data: todos,
+      status: 200,
+      statusText: "OK",
+      headers: {},
+      config,
+    };
+  }
+
+  // TODO DETAILS
+  // Regex to match /todos/:id
+  const todoDetailsMatch = url.match(/\/todos\/([^/]+)$/);
+  if (todoDetailsMatch && method === "get") {
+    // const id = todoDetailsMatch[1];
+    // In a real app we'd fetch by ID. Here we return a static rich object for demo.
+
+    const todoDetails = {
+      id: "1",
+      title: "Implement flexible UI in QC",
+      department: "Standard Product /PES",
+      status: "Completed",
+      priority: "Normal",
+      assignees: [
+        {
+          id: "u1",
+          name: "Nafeu",
+          avatar: "https://i.pravatar.cc/150?u=u1",
+        },
+      ],
+      tags: ["Inverter 3", "Inverter 3", "Inverter 3"],
+      scheduledDate: "Dec 10, 12:50 PM",
+      due: "1d 1h",
+      scheduledDue: "2d 5h",
+      note: "",
+      activity: [
+        {
+          id: "a1",
+          user: { name: "Nafeu", avatar: "https://i.pravatar.cc/150?u=u1" },
+          date: "23 Dec, 2025",
+          type: "comment",
+          content:
+            "New Comment on 'Website Redesign' card: 'Please review the latest changes.'",
+        },
+        {
+          id: "a2",
+          user: { name: "Tasfique", avatar: "https://i.pravatar.cc/150?u=u2" },
+          date: "2 Jan, 2026",
+          type: "comment",
+          content: "Okay",
+          image: "https://i.imgur.com/7bM5ckS.jpg", // Placeholder robot image
+        },
+        {
+          id: "a3",
+          user: { name: "Arman", avatar: "https://i.pravatar.cc/150?u=u3" },
+          date: "21 Jan, 2026",
+          type: "log", // Empty content log
+          content: "",
+        },
+      ],
+    };
+
+    return {
+      data: todoDetails,
+      status: 200,
+      statusText: "OK",
+      headers: {},
+      config,
+    };
+  }
+
   // 404 Fallback
   console.warn(`[MockAPI] Unhandled endpoint: ${method.toUpperCase()} ${url}`);
   const error: any = new Error(`Mock Endpoint Not Found: ${url}`);
@@ -80,22 +270,6 @@ const mockAdapter = async (config: any) => {
 if (MOCK_MODE) {
   api.defaults.adapter = mockAdapter;
 }
-
-// Request interceptor ONLY for token injection (skipped in mock mode implicitly via adapter but good to keep)
-api.interceptors.request.use(
-  async (config) => {
-    if (!MOCK_MODE) {
-      const token = await getToken();
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
 
 // Response interceptor for token refresh
 api.interceptors.response.use(
