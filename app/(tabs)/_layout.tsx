@@ -1,5 +1,6 @@
-import { Tabs } from "expo-router";
+import { Tabs, useRouter } from "expo-router";
 import { Text, TouchableOpacity } from "react-native";
+import TabBarAddButton from "../../src/components/TabBarAddButton";
 import TabBarIcon from "../../src/components/TabBarIcon";
 import { SPACING } from "../../src/constants/theme";
 import { useAuth } from "../../src/context/AuthContext";
@@ -8,6 +9,7 @@ import { useTheme } from "../../src/context/ThemeContext";
 export default function AppLayout() {
   const { signOut } = useAuth();
   const { theme } = useTheme();
+  const router = useRouter();
 
   return (
     <Tabs
@@ -60,6 +62,7 @@ export default function AppLayout() {
           ),
         }}
       />
+
       <Tabs.Screen
         name="todo"
         options={{
@@ -67,6 +70,29 @@ export default function AppLayout() {
           tabBarIcon: ({ focused }) => (
             <TabBarIcon iconName="list" focused={focused} />
           ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ focused }) => (
+            <TabBarIcon iconName="person" focused={focused} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="addTask"
+        listeners={() => ({
+          tabPress: (e) => {
+            e.preventDefault();
+            router.push("/createTaskModal");
+          },
+        })}
+        options={{
+          title: "",
+          tabBarIcon: ({ focused }) => <TabBarAddButton focused={focused} />,
+          tabBarLabel: () => null,
         }}
       />
     </Tabs>

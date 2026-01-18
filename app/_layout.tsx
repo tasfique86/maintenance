@@ -59,6 +59,14 @@ function InitialLayout() {
             gestureDirection: "vertical",
           }}
         />
+        <Stack.Screen
+          name="createTaskModal"
+          options={{
+            presentation: "modal",
+            animation: "slide_from_bottom",
+            headerShown: false,
+          }}
+        />
       </Stack>
     </>
   );

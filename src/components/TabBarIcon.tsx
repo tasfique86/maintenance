@@ -11,7 +11,7 @@ interface TabBarIconProps {
 const TabBarIcon = ({ focused, iconName, title = "" }: TabBarIconProps) => {
   const { theme } = useTheme();
   return (
-    <View className="flex min-w-20 items-center justify-center min-h-full gap-1 mt-12">
+    <View className="flex min-w-20 items-center justify-center min-h-full gap-1 mt-14">
       <Ionicons
         name={iconName}
         size={24}
