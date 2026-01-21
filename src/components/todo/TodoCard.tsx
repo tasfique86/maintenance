@@ -154,7 +154,7 @@ export default function TodoCard({ item, onPress }: TodoCardProps) {
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 16,
+    borderRadius: 22,
     padding: SPACING.m,
     borderWidth: 1,
     marginBottom: SPACING.m,
@@ -164,6 +164,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.05,
     shadowRadius: 8,
     elevation: 3,
+    marginHorizontal: SPACING.xs,
   },
   department: {
     fontSize: FONT_SIZES.s,

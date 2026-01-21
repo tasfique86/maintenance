@@ -39,6 +39,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       await loginService(username, pass);
       setIsSignedIn(true);
     } catch (error) {
+      console.log("Login failed :", error);
       throw error;
     }
   };

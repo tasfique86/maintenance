@@ -83,7 +83,7 @@ export default function Dashboard() {
       />
 
       <SafeAreaView style={{ flex: 1 }}>
-        <View style={styles.scrollContent}>
+        <View style={styles.mainContent}>
           {/* Custom Header */}
           <View style={styles.header}>
             <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
@@ -100,6 +100,9 @@ export default function Dashboard() {
                   {
                     backgroundColor: theme.colors.cardBackground,
                     marginRight: 12,
+                    borderColor:
+                      theme.mode === "dark" ? theme.colors.border : "#fff",
+                    borderWidth: 1,
                   },
                 ]}
               >
@@ -201,7 +204,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  scrollContent: {
+  mainContent: {
     flex: 1,
     padding: SPACING.m,
     paddingBottom: 0,

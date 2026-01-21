@@ -32,7 +32,7 @@ export default function ThemeToggle() {
     const backgroundColor = interpolateColor(
       progress.value,
       [0, 1],
-      ["#E5E5EA", "#3A3A3C"] // Light gray to Dark gray
+      ["#E5E5EA", "#3A3A3C"], // Light gray to Dark gray
     );
 
     return {
@@ -84,7 +84,7 @@ export default function ThemeToggle() {
             <Ionicons
               name={mode === "light" ? "sunny" : "moon"}
               size={16}
-              color={mode === "light" ? "#FDB813" : "#5856D6"}
+              color={mode === "light" ? "#FDB813" : "#030244ff"}
             />
           </Animated.View>
         </Animated.View>

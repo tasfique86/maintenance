@@ -33,7 +33,7 @@ const mockAdapter = async (config: any) => {
     const user = MOCK_USERS.find(
       (u) =>
         (u.username === username || u.email === username) &&
-        u.password === password
+        u.password === password,
     );
 
     if (user) {
@@ -283,7 +283,8 @@ api.interceptors.response.use(
     if (
       originalRequest &&
       error.response?.status === 401 &&
-      !originalRequest._retry
+      !originalRequest._retry &&
+      !originalRequest.url?.includes("/auth/login")
     ) {
       originalRequest._retry = true;
 
@@ -307,9 +308,8 @@ api.interceptors.response.use(
           if (newRefreshToken) {
             await setRefreshToken(newRefreshToken);
           }
-          api.defaults.headers.common[
-            "Authorization"
-          ] = `Bearer ${newAccessToken}`;
+          api.defaults.headers.common["Authorization"] =
+            `Bearer ${newAccessToken}`;
           originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
           return api(originalRequest);
         }
@@ -321,7 +321,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

@@ -27,7 +27,7 @@ export default function AppLayout() {
           marginHorizontal: 20,
           height: 80,
           position: "absolute",
-          bottom: 32,
+          bottom: 50,
 
           // Shadow (iOS)
           shadowColor: theme.mode === "dark" ? "#000000" : "#1a1a1a",

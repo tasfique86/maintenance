@@ -45,7 +45,6 @@ function InitialLayout() {
   return (
     <>
       <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
-      <StatusBar style={theme.mode === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="(public)/login" options={{ headerShown: false }} />
@@ -62,7 +61,7 @@ function InitialLayout() {
         <Stack.Screen
           name="createTaskModal"
           options={{
-            presentation: "modal",
+            presentation: "transparentModal",
             animation: "slide_from_bottom",
             headerShown: false,
           }}
