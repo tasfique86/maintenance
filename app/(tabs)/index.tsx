@@ -59,8 +59,9 @@ export default function Dashboard() {
   }
 
   return (
-    <View
+    <SafeAreaView
       style={[styles.container, { backgroundColor: theme.colors.background }]}
+      edges={["top", "left", "right"]}
     >
       {/* Hide Default Header */}
       <Stack.Screen options={{ headerShown: false }} />
@@ -82,121 +83,119 @@ export default function Dashboard() {
         }}
       />
 
-      <SafeAreaView style={{ flex: 1 }}>
-        <View style={styles.mainContent}>
-          {/* Custom Header */}
-          <View style={styles.header}>
-            <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
-              DashBoard
-            </Text>
-            <View style={styles.headerActions}>
-              <View style={{ marginRight: 12 }}>
-                <ThemeToggle />
-              </View>
-              {/* Notification Button */}
-              <TouchableOpacity
-                style={[
-                  styles.iconButton,
-                  {
-                    backgroundColor: theme.colors.cardBackground,
-                    marginRight: 12,
-                    borderColor:
-                      theme.mode === "dark" ? theme.colors.border : "#fff",
-                    borderWidth: 1,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="notifications"
-                  size={24}
-                  color={theme.colors.text}
-                />
-              </TouchableOpacity>
-
-              {/* Logout Button */}
-              <TouchableOpacity
-                onPress={signOut}
-                style={[
-                  styles.iconButton,
-                  { backgroundColor: theme.colors.cardBackground },
-                ]}
-              >
-                <Ionicons
-                  name="log-out-outline"
-                  size={24}
-                  color={theme.colors.error || "#FF5252"}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* Project Overview */}
-          <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
-            Project Overview
+      <View style={styles.mainContent}>
+        {/* Custom Header */}
+        <View style={styles.header}>
+          <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
+            DashBoard
           </Text>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.statsScrollContent}
-            style={styles.statsContainer}
-          >
-            <OverviewCard2
-              label="Done"
-              value={data?.stats.done || 0}
-              percentage={data?.stats.done || 0}
-              color="#4CAF50" // Green for Done
-              icon="checkmark-circle"
-            />
-            <OverviewCard2
-              label="In Progress"
-              value={data?.stats.inProgress || 0}
-              percentage={70}
-              color="#FFA726" // Orange for In Progress
-              icon="hourglass"
-            />
-            <OverviewCard2
-              label="Pending"
-              value={data?.stats.pending || 0}
-              percentage={70}
-              color="#FF5252" // Red for Pending
-              icon="time"
-            />
-          </ScrollView>
-
-          {/* Notifications */}
-          <View style={styles.sectionHeader}>
-            <Text
+          <View style={styles.headerActions}>
+            <View style={{ marginRight: 12 }}>
+              <ThemeToggle />
+            </View>
+            {/* Notification Button */}
+            <TouchableOpacity
               style={[
-                styles.sectionTitle,
-                { color: theme.colors.text, marginBottom: 0 },
+                styles.iconButton,
+                {
+                  backgroundColor: theme.colors.cardBackground,
+                  marginRight: 12,
+                  borderColor:
+                    theme.mode === "dark" ? theme.colors.border : "#fff",
+                  borderWidth: 1,
+                },
               ]}
             >
-              Notification
-            </Text>
-            <TouchableOpacity>
-              <Text style={styles.viewAllText}>view all</Text>
+              <Ionicons
+                name="notifications"
+                size={24}
+                color={theme.colors.text}
+              />
+            </TouchableOpacity>
+
+            {/* Logout Button */}
+            <TouchableOpacity
+              onPress={signOut}
+              style={[
+                styles.iconButton,
+                { backgroundColor: theme.colors.cardBackground },
+              ]}
+            >
+              <Ionicons
+                name="log-out-outline"
+                size={24}
+                color={theme.colors.error || "#FF5252"}
+              />
             </TouchableOpacity>
           </View>
-
-          <FlatList
-            data={data?.notifications || []}
-            keyExtractor={(item) => item.id}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 80 }}
-            renderItem={({ item }) => (
-              <View style={{ marginBottom: SPACING.s }}>
-                <NotificationCard
-                  type={item.type}
-                  title={item.title}
-                  time={item.time}
-                  message={item.message}
-                />
-              </View>
-            )}
-          />
         </View>
-      </SafeAreaView>
-    </View>
+
+        {/* Project Overview */}
+        <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
+          Project Overview
+        </Text>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.statsScrollContent}
+          style={styles.statsContainer}
+        >
+          <OverviewCard2
+            label="Done"
+            value={data?.stats.done || 0}
+            percentage={data?.stats.done || 0}
+            color="#4CAF50" // Green for Done
+            icon="checkmark-circle"
+          />
+          <OverviewCard2
+            label="In Progress"
+            value={data?.stats.inProgress || 0}
+            percentage={70}
+            color="#FFA726" // Orange for In Progress
+            icon="hourglass"
+          />
+          <OverviewCard2
+            label="Pending"
+            value={data?.stats.pending || 0}
+            percentage={70}
+            color="#FF5252" // Red for Pending
+            icon="time"
+          />
+        </ScrollView>
+
+        {/* Notifications */}
+        <View style={styles.sectionHeader}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: theme.colors.text, marginBottom: 0 },
+            ]}
+          >
+            Notification
+          </Text>
+          <TouchableOpacity>
+            <Text style={styles.viewAllText}>view all</Text>
+          </TouchableOpacity>
+        </View>
+
+        <FlatList
+          data={data?.notifications || []}
+          keyExtractor={(item) => item.id}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: 80 }}
+          renderItem={({ item }) => (
+            <View style={{ marginBottom: SPACING.s }}>
+              <NotificationCard
+                type={item.type}
+                title={item.title}
+                time={item.time}
+                message={item.message}
+              />
+            </View>
+          )}
+        />
+      </View>
+    </SafeAreaView>
   );
 }
 
@@ -207,6 +206,7 @@ const styles = StyleSheet.create({
   mainContent: {
     flex: 1,
     padding: SPACING.m,
+    paddingTop: 0,
     paddingBottom: 0,
   },
   header: {
