@@ -1,6 +1,7 @@
 import SkeletonTodoDetails from "@/src/components/todo/SkeletonTodoDetails";
 import { FONT_SIZES, SPACING } from "@/src/constants/theme";
 import { useTheme } from "@/src/context/ThemeContext";
+import { TipTapEditor } from "@/src/lib/RichTextEditor";
 import api from "@/src/services/api";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -24,6 +25,11 @@ export default function TodoDetails() {
   const [activeTab, setActiveTab] = useState<"Details" | "Activity">("Details");
   const [loading, setLoading] = useState(true);
   const [details, setDetails] = useState<any>(null);
+
+  let initialNote = `# TipTap Editor Guide 🚀
+
+Welcome to your new **Rich Text Editor**! This editor supports Markdown input and renders it as rich HTML.
+`;
 
   useEffect(() => {
     fetchDetails();
@@ -335,27 +341,26 @@ export default function TodoDetails() {
             </View>
 
             {/* Note */}
-            <Text style={[styles.sectionHeader, { color: theme.colors.text }]}>
-              NOTE
-            </Text>
+
             <View
-              style={[
-                styles.noteBox,
-                {
-                  backgroundColor: theme.colors.cardBackground,
-                  borderColor: theme.colors.border,
-                },
-              ]}
+              style={{
+                height: 400, // Fixed height for the editor container
+                borderRadius: 12,
+                overflow: "hidden",
+                borderWidth: 1,
+                borderColor: theme.colors.border,
+                backgroundColor: theme.colors.cardBackground,
+              }}
             >
-              <TextInput
-                multiline
-                placeholder="Add a note..."
-                placeholderTextColor={theme.colors.textSecondary}
-                style={{
-                  color: theme.colors.text,
-                  height: 100,
-                  textAlignVertical: "top",
+              <TipTapEditor
+                name="note"
+                initialContent={details?.note || initialNote}
+                onEdit={() => router.push(`/notes/${id}`)}
+                onSave={(content: string) => {
+                  console.log("Note saved:", content);
+                  // You can add your save logic here, e.g., calling an API
                 }}
+                theme={theme.mode as "light" | "dark"}
               />
             </View>
           </View>
