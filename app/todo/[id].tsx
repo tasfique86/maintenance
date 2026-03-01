@@ -4,8 +4,9 @@ import { useTheme } from "@/src/context/ThemeContext";
 import { TipTapEditor } from "@/src/lib/RichTextEditor";
 import api from "@/src/services/api";
 import { Ionicons } from "@expo/vector-icons";
+import { useFocusEffect } from "@react-navigation/native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   Image,
   ScrollView,
@@ -25,20 +26,24 @@ export default function TodoDetails() {
   const [activeTab, setActiveTab] = useState<"Details" | "Activity">("Details");
   const [loading, setLoading] = useState(true);
   const [details, setDetails] = useState<any>(null);
+  const [noteContent, setNoteContent] = useState<string>("");
 
   let initialNote = `# TipTap Editor Guide 🚀
 
 Welcome to your new **Rich Text Editor**! This editor supports Markdown input and renders it as rich HTML.
 `;
 
-  useEffect(() => {
-    fetchDetails();
-  }, [id]);
+  useFocusEffect(
+    useCallback(() => {
+      fetchDetails();
+    }, [id]),
+  );
 
   const fetchDetails = async () => {
     try {
       const response = await api.get(`/todos/${id}`);
       setDetails(response.data);
+      setNoteContent(response.data.note || "");
     } catch (error) {
       console.error("Failed to fetch todo details:", error);
     } finally {
@@ -344,7 +349,7 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
 
             <View
               style={{
-                height: 400, // Fixed height for the editor container
+                minHeight: 400, // Minimum height for the editor container
                 borderRadius: 12,
                 overflow: "hidden",
                 borderWidth: 1,
@@ -354,11 +359,17 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
             >
               <TipTapEditor
                 name="note"
+                dom={{ matchContents: true }}
                 initialContent={details?.note || initialNote}
+                onChange={(content) => setNoteContent(content)}
                 onEdit={() => router.push(`/notes/${id}`)}
-                onSave={(content: string) => {
-                  console.log("Note saved:", content);
-                  // You can add your save logic here, e.g., calling an API
+                onSave={async (content: string) => {
+                  try {
+                    await api.patch(`/todos/${id}`, { note: content });
+                    console.log("Note saved successfully");
+                  } catch (error) {
+                    console.error("Failed to save note:", error);
+                  }
                 }}
                 theme={theme.mode as "light" | "dark"}
               />
@@ -440,6 +451,14 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
               styles.saveButton,
               { backgroundColor: theme.colors.industrialBlue },
             ]}
+            onPress={async () => {
+              try {
+                await api.patch(`/todos/${id}`, { note: noteContent });
+                console.log("Note saved successfully from footer");
+              } catch (error) {
+                console.error("Failed to save note from footer:", error);
+              }
+            }}
           >
             <Text style={styles.saveButtonText}>Save</Text>
           </TouchableOpacity>

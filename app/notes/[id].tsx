@@ -40,13 +40,16 @@ export default function NotesPage() {
   };
 
   if (loading) {
-    return (
-      <View
-        style={[styles.center, { backgroundColor: theme.colors.background }]}
-      >
-        <Text style={{ color: theme.colors.textSecondary }}>Loading...</Text>
-      </View>
-    );
+    if (loading) {
+      return (
+        <View
+          style={[styles.center, { backgroundColor: theme.colors.background }]}
+        >
+          <Text style={{ color: theme.colors.textSecondary }}>Loading...</Text>
+        </View>
+      );
+    }
+    // return <SkeletonNotes />;
   }
 
   return (

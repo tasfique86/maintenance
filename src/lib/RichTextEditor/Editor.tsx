@@ -93,6 +93,7 @@ const TipTapEditor: React.FC<TipTapEditorProps> = ({
   initialContentFormat = "markdown",
   theme = "light",
   onSave,
+  onChange,
   onEdit,
   readOnly = false,
   initialEditMode = false,
@@ -242,7 +243,10 @@ const TipTapEditor: React.FC<TipTapEditorProps> = ({
       }),
     ],
     content: initialContent,
-    onUpdate: handleUpdate,
+    onUpdate: ({ editor }) => {
+      handleUpdate();
+      onChange?.(editor.getHTML());
+    },
     onSelectionUpdate: handleUpdate,
     onTransaction: handleUpdate,
     editorProps: {
@@ -275,6 +279,17 @@ const TipTapEditor: React.FC<TipTapEditorProps> = ({
       },
     },
   });
+
+  // Sync content when initialContent prop changes
+  useLayoutEffect(() => {
+    if (
+      editor &&
+      initialContent !== undefined &&
+      editor.getHTML() !== initialContent
+    ) {
+      editor.commands.setContent(initialContent);
+    }
+  }, [initialContent, editor]);
 
   const handleSave = () => {
     if (editor) {

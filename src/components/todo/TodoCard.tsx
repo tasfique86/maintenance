@@ -26,7 +26,15 @@ export default function TodoCard({ item, onPress }: TodoCardProps) {
   const router = useRouter();
 
   return (
-    <View
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => {
+        if (onPress) {
+          onPress();
+        } else {
+          router.push(`/todo/${item.id}` as any);
+        }
+      }}
       style={[
         styles.container,
         {
@@ -35,24 +43,18 @@ export default function TodoCard({ item, onPress }: TodoCardProps) {
         },
       ]}
     >
-      {/* Header: Department & Edit */}
+      {/* Header: Department & Arrow */}
       <View style={styles.headerRow}>
         <Text
           style={[styles.department, { color: theme.colors.textSecondary }]}
         >
           {item.department}
         </Text>
-        <TouchableOpacity
-          onPress={() => {
-            router.push(`/todo/${item.id}` as any); // Modified onPress handler
-          }}
-        >
-          <Ionicons
-            name="arrow-forward-circle-outline"
-            size={20}
-            color={theme.colors.textSecondary}
-          />
-        </TouchableOpacity>
+        <Ionicons
+          name="arrow-forward-circle-outline"
+          size={20}
+          color={theme.colors.textSecondary}
+        />
       </View>
 
       {/* Body: Title */}
@@ -148,7 +150,7 @@ export default function TodoCard({ item, onPress }: TodoCardProps) {
           </View>
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 

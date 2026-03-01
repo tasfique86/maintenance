@@ -237,7 +237,18 @@ export const Toolbar: React.FC<ToolbarProps> = ({ editor, onImageClick }) => {
                 onClick={() => toggleHighlight()}
                 title="Highlight"
               >
-                <span className="btn-icon">H</span>
+                <span className="btn-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                  >
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" />
+                    <path d="M20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
+                  </svg>
+                </span>
               </button>
             </div>
 
@@ -247,35 +258,81 @@ export const Toolbar: React.FC<ToolbarProps> = ({ editor, onImageClick }) => {
                 onClick={() => toggleCode()}
                 title="Inline code"
               >
-                <span className="btn-icon">{`</>`}</span>
+                <span className="btn-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    height="1em"
+                    fill="currentColor"
+                  >
+                    <path d="M8.7 16.3 4.4 12l4.3-4.3L7.3 6.3 1.6 12l5.7 5.7zM15.3 16.3l1.4 1.4L22.4 12l-5.7-5.7-1.4 1.4L19.6 12z" />
+                  </svg>
+                </span>
               </button>
               <button
                 className={`btn ${toolbarState.isBlockquoteActive ? "is-active" : ""}`}
                 onClick={() => toggleBlockquote()}
                 title="Blockquote"
               >
-                <span className="btn-icon">”</span>
+                <span className="btn-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    height="1em"
+                    fill="currentColor"
+                  >
+                    <path d="M6.5 11H4v7h7v-7H8.5c0-2.5 1.5-4 3-5l-1.5-2C7 6 6.5 8.5 6.5 11zm9 0H13v7h7v-7h-2.5c0-2.5 1.5-4 3-5l-1.5-2c-3 2-3.5 4.5-3.5 7z" />
+                  </svg>
+                </span>
               </button>
               <button
                 className={`btn icon-only ${toolbarState.isCodeBlockActive ? "is-active" : ""}`}
                 onClick={() => toggleCodeBlock()}
                 title="Code block"
               >
-                <span className="btn-icon">CB</span>
+                <span className="btn-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    height="1em"
+                    viewBox="0 -960 960 960"
+                    width="1em"
+                    fill="#999999"
+                  >
+                    <path d="m384-373.85 37.15-36.77L351.77-480l69-69-37.15-36.77L277.85-480 384-373.85Zm192 0L682.15-480 576-586.15l-37.15 36.77L608.23-480l-69.38 69.38L576-373.85ZM228.31-164q-27.01 0-45.66-18.65Q164-201.3 164-228.31v-503.38q0-27.01 18.65-45.66Q201.3-796 228.31-796h503.38q27.01 0 45.66 18.65Q796-758.7 796-731.69v503.38q0 27.01-18.65 45.66Q758.7-164 731.69-164H228.31Zm0-52h503.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-503.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H228.31q-4.62 0-8.46 3.85-3.85 3.84-3.85 8.46v503.38q0 4.62 3.85 8.46 3.84 3.85 8.46 3.85ZM216-744v528-528Z" />
+                  </svg>
+                </span>
               </button>
               <button
                 className={`btn icon-only ${toolbarState.isLinkActive ? "is-active" : ""}`}
                 onClick={() => setLink()}
                 title="Insert link"
               >
-                <span className="btn-icon">🔗</span>
+                <span className="btn-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    height="1em"
+                    fill="currentColor"
+                  >
+                    <path d="M3.9 12a5 5 0 0 1 5-5h3v2h-3a3 3 0 1 0 0 6h3v2h-3a5 5 0 0 1-5-5zm6.1 1h4v-2h-4v2zm5-6h-3v2h3a3 3 0 1 1 0 6h-3v2h3a5 5 0 0 0 0-10z" />
+                  </svg>
+                </span>
               </button>
               <button
                 className="btn icon-only"
                 onClick={() => onImageClick()}
                 title="Insert image"
               >
-                <span className="btn-icon">🖼️</span>
+                <span className="btn-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    height="1em"
+                    fill="currentColor"
+                  >
+                    <path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5 11 16l3.5-4.5L19 18H5l3.5-4.5z" />
+                  </svg>
+                </span>
               </button>
             </div>
 
