@@ -195,7 +195,7 @@ export const EDITOR_STYLES = `
 .tiptap-ui-container .btn-label{font-size:13px; font-weight:500;} .tiptap-ui-container .btn-icon{font-size:16px;font-weight:600;}
 .tiptap-ui-container .btn svg{width:18px;height:18px;display:block;fill:currentColor;stroke:currentColor;}
 .tiptap-ui-container .btn svg *{fill:currentColor;stroke:currentColor;}
-.tiptap-ui-container .btn:hover{background:rgba(129,140,248,.08);border-color:var(--pill-border);color:var(--accent);}
+//.tiptap-ui-container .btn:hover{background:rgba(129,140,248,.08);border-color:var(--pill-border);color:var(--accent);}
 .tiptap-ui-container .btn.is-active{background:var(--pill-bg);border-color:var(--pill-border);color:var(--accent);box-shadow:0 0 0 1px rgba(129,140,248,.5);}
 .tiptap-ui-container .btn.icon-only{padding:0;width:26px;height:26px;}
 

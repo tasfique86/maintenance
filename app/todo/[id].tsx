@@ -16,12 +16,16 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 export default function TodoDetails() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const [activeTab, setActiveTab] = useState<"Details" | "Activity">("Details");
   const [loading, setLoading] = useState(true);
@@ -445,7 +449,16 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
 
       {/* Footer Save Button (Only in Details) */}
       {activeTab === "Details" && (
-        <View style={[styles.footer, { borderTopColor: theme.colors.border }]}>
+        <View
+          style={[
+            styles.footer,
+            {
+              borderTopColor: theme.colors.border,
+              backgroundColor: theme.colors.cardBackground,
+              paddingBottom: Math.max(insets.bottom, SPACING.m),
+            },
+          ]}
+        >
           <TouchableOpacity
             style={[
               styles.saveButton,
@@ -474,6 +487,8 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
               borderTopColor: theme.colors.border,
               flexDirection: "row",
               alignItems: "center",
+              backgroundColor: theme.colors.cardBackground,
+              paddingBottom: Math.max(insets.bottom, SPACING.m),
             },
           ]}
         >
