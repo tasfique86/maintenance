@@ -1,3 +1,4 @@
+import SkeletonNotes from "@/src/components/todo/SkeletonNotes";
 import { useTheme } from "@/src/context/ThemeContext";
 import { TipTapEditor } from "@/src/lib/RichTextEditor";
 import api from "@/src/services/api";
@@ -41,15 +42,16 @@ export default function NotesPage() {
 
   if (loading) {
     if (loading) {
-      return (
-        <View
-          style={[styles.center, { backgroundColor: theme.colors.background }]}
-        >
-          <Text style={{ color: theme.colors.textSecondary }}>Loading...</Text>
-        </View>
-      );
+      // return (
+      //   <View
+      //     style={[styles.center, { backgroundColor: theme.colors.background }]}
+      //   >
+      //     <Text style={{ color: theme.colors.textSecondary }}>Loading...</Text>
+      //   </View>
+      // );
+
+      return <SkeletonNotes />;
     }
-    // return <SkeletonNotes />;
   }
 
   return (
