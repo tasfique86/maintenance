@@ -3,6 +3,7 @@ export interface TipTapEditorProps {
   initialContent?: string;
   initialContentFormat?: "html" | "markdown";
   onSave?: (content: string) => void;
+  onExport?: (content: string) => void;
   onChange?: (content: string) => void;
   onEdit?: () => void;
   theme?: "light" | "dark";

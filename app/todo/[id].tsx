@@ -5,10 +5,13 @@ import { TipTapEditor } from "@/src/lib/RichTextEditor";
 import api from "@/src/services/api";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
+import * as FileSystem from "expo-file-system/legacy";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import * as Sharing from "expo-sharing";
 import React, { useCallback, useState } from "react";
 import {
   Image,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -52,6 +55,35 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
       console.error("Failed to fetch todo details:", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleExport = async (markdown: any) => {
+    try {
+      const fileName = `document_${Date.now()}.md`;
+
+      if (Platform.OS === "android") {
+        const permissions =
+          await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
+
+        if (permissions.granted) {
+          const fileUri =
+            await FileSystem.StorageAccessFramework.createFileAsync(
+              permissions.directoryUri,
+              fileName,
+              "text/markdown",
+            );
+          await FileSystem.writeAsStringAsync(fileUri, markdown);
+          alert("File saved successfully to your device!");
+        }
+      } else {
+        // iOS standard sharing (Save to Files)
+        const filename = `${FileSystem.cacheDirectory}${fileName}`;
+        await FileSystem.writeAsStringAsync(filename, markdown);
+        await Sharing.shareAsync(filename);
+      }
+    } catch (error: any) {
+      alert(error.message);
     }
   };
 
@@ -367,14 +399,7 @@ Welcome to your new **Rich Text Editor**! This editor supports Markdown input an
                 initialContent={details?.note || initialNote}
                 onChange={(content) => setNoteContent(content)}
                 onEdit={() => router.push(`/notes/${id}`)}
-                onSave={async (content: string) => {
-                  try {
-                    await api.patch(`/todos/${id}`, { note: content });
-                    console.log("Note saved successfully");
-                  } catch (error) {
-                    console.error("Failed to save note:", error);
-                  }
-                }}
+                onExport={handleExport}
                 theme={theme.mode as "light" | "dark"}
               />
             </View>

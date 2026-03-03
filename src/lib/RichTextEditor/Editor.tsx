@@ -33,6 +33,7 @@ const TipTapEditor: React.FC<TipTapEditorProps> = ({
   onSave,
   onChange,
   onEdit,
+  onExport,
   readOnly = false,
   initialEditMode = false,
 }) => {
@@ -238,6 +239,36 @@ const TipTapEditor: React.FC<TipTapEditorProps> = ({
     }
   };
 
+  const handleExport = () => {
+    if (editor) {
+      // @ts-ignore - storage.markdown exists due to tiptap-markdown extension
+      const markdown = editor.storage.markdown.getMarkdown();
+
+      if (onExport) {
+        onExport(markdown);
+        return;
+      }
+    }
+  };
+
+  const handleImport = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".md,.txt";
+    input.onchange = (e: any) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event: any) => {
+          const content = event.target.result;
+          editor?.commands.setContent(content);
+        };
+        reader.readAsText(file);
+      }
+    };
+    input.click();
+  };
+
   const handleEdit = () => {
     if (onEdit) {
       onEdit();
@@ -271,6 +302,43 @@ const TipTapEditor: React.FC<TipTapEditorProps> = ({
           >
             {name}'s Editor
           </span>
+          <div style={{ display: "flex", gap: "8px" }}>
+            {!onExport && (
+              <button
+                className="btn"
+                onClick={handleImport}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: "8px",
+                  fontSize: "12px",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--border)",
+                  cursor: "pointer",
+                  color: "var(--text)",
+                }}
+              >
+                Import
+              </button>
+            )}
+            {onExport && (
+              <button
+                className="btn"
+                onClick={handleExport}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: "8px",
+                  fontSize: "12px",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--border)",
+                  cursor: "pointer",
+                  color: "var(--text)",
+                }}
+              >
+                Export
+              </button>
+            )}
+          </div>
+
           {!readOnly && (
             <>
               {isEditable ? (
